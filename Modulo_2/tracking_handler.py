@@ -30,6 +30,9 @@ def lambda_handler(event, context):
         if msg_type == "Emergency":
             send_emergency_email(plate, coords, status, timestamp)
 
+        if msg_type == "Position":
+            print(f"Report sucessfull for vehicle {plate}")
+
         return response(200, {
             "message": "Payload processed successfully",
             "type": msg_type,
@@ -80,7 +83,14 @@ def response(status_code, body):
         'statusCode': status_code,
         'headers': {
             'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*'
+            'Access-Control-Allow-Origin': '*',
+            # --- Cabeceras de Seguridad ---
+            'X-Content-Type-Options':      'nosniff',
+            'X-Frame-Options':             'DENY',
+            'Strict-Transport-Security':   'max-age=31536000; includeSubDomains',
+            'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none';",
+            'Referrer-Policy': 'no-referrer',
+            'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()'
         },
         'body': json.dumps(body)
     }
