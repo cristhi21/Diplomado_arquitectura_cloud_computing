@@ -1,0 +1,3 @@
+[submodule "Workshop/Workshop/serverless-observability-workshop"]
+	path = Workshop/Workshop/serverless-observability-workshop
+	url = https://github.com/aws-samples/serverless-observability-workshop
